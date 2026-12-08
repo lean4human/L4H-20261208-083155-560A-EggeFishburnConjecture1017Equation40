@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length zero the range and its sole permutation are empty.",
+      "clause": "permutation-domain",
+      "conclusion": "Every such permutation belongs to the domain of all four avoidance counts.",
+      "definitions": "List.range' 1 n has the distinct values 1 through n. List.Perm preserves these values with their multiplicities.",
+      "dependencies": "Mathlib defines List.range', List.Perm and the finite list of all permutations.",
+      "hypotheses": "The only initial restriction on the candidate word is membership in the permutations of that range.",
+      "nonvacuity": "The identity permutation exists at every length and passes all the avoidance tests.",
+      "quantifiers": "For every natural length n the counted lists range over all permutations of the n prescribed values.",
+      "scope_and_credit": "This is the one-line permutation domain of Egge §1, used throughout Conjecture 10.17.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no testable triple for lengths zero, one or two.",
+      "clause": "fishburn-condition",
+      "conclusion": "The negated conjunction excludes exactly the bivincular Fishburn pattern.",
+      "definitions": "The first two positions are consecutive. The first value is exactly one larger than the third and strictly smaller than the second.",
+      "dependencies": "Egge §1, page 1 defines the forbidden occurrence. The independently compiled equivalence with fixed FishburnDefs confirms the same predicate.",
+      "hypotheses": "The bounds put all three getD reads inside the list. Increasing each index by one recovers Egge's indexing.",
+      "nonvacuity": "The word 231 fails this test at length three. The increasing word passes at every length.",
+      "quantifiers": "Every pair of zero-based natural positions satisfying i+1<j<p.length is tested.",
+      "scope_and_credit": "The Fishburn restriction used here is Egge's definition from arXiv:2208.01484v1 §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No listed pattern is empty. At lengths smaller than a pattern, a sublist of that length cannot occur.",
+      "clause": "classical-pattern-avoidance",
+      "conclusion": "An occurrence is equivalent to a subsequence whose standardization is the given pattern. The additional membership condition follows from the occurrence itself for these contiguous rank sets.",
+      "definitions": "Each fixed pattern contains exactly the ranks 1 through its maximum. Strict increase on successive ranks preserves every relative order comparison.",
+      "dependencies": "Egge §1, page 3 defines classical occurrence by relative order. Fixed NonnestingDefs.Occurs was checked against this Lean predicate.",
+      "hypotheses": "The permutation provides distinct values, and List.Sublist preserves order of positions while allowing intervening entries.",
+      "nonvacuity": "The occurrence can be witnessed by a word equal to a listed pattern, whereas increasing words avoid all the listed patterns.",
+      "quantifiers": "Occurrence uses existence of one order-preserving rank assignment and subsequence. The avoiders definition negates occurrence for every listed pattern.",
+      "scope_and_credit": "Egge uses classical avoidance for the additional patterns in equation (40). The bivincular condition is already imposed by isFishburn.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and singleton permutations each give one at their length, and Nat.choose is zero there.",
+      "clause": "count-1",
+      "conclusion": "Its cardinality equals the common n.choose 2 + 1.",
+      "definitions": "The Lean lists encode 321, 3142 and 2143, respectively. Set.ncard is the cardinality of the finite list-permutation subset.",
+      "dependencies": "Du and Zhang use their Lemma 1.2 and the classical count from Mansour's Theorem 3.6(2) after reversal.",
+      "hypotheses": "The class consists of length-n Fishburn permutations avoiding 321, 3142 and 2143 simultaneously.",
+      "nonvacuity": "At n=3 the four-letter restrictions hold automatically. Of the six permutations, 321 violates the classical restriction and 231 violates the Fishburn condition, leaving four.",
+      "quantifiers": "The equality is required for every n : ℕ, independently of the other count equalities.",
+      "scope_and_credit": "This is term 1 in Egge's equation (40) on p. 39. The later written count is Du and Zhang arXiv:2302.13767v3 §3.2, Theorem 3.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and singleton permutations each give one at their length, and Nat.choose is zero there.",
+      "clause": "count-2",
+      "conclusion": "Its cardinality equals the common n.choose 2 + 1.",
+      "definitions": "The Lean lists encode 321, 1423 and 2143, respectively. Set.ncard is the cardinality of the finite list-permutation subset.",
+      "dependencies": "Du and Zhang split on the position of 1 using Lemma 1.1 and count the two classes in Propositions 3.2 and 3.3.",
+      "hypotheses": "The class consists of length-n Fishburn permutations avoiding 321, 1423 and 2143 simultaneously.",
+      "nonvacuity": "At n=3 the four-letter restrictions hold automatically. Of the six permutations, 321 violates the classical restriction and 231 violates the Fishburn condition, leaving four.",
+      "quantifiers": "The equality is required for every n : ℕ, independently of the other count equalities.",
+      "scope_and_credit": "This is term 2 in Egge's equation (40) on p. 39. The later written count is Du and Zhang arXiv:2302.13767v3 §3.1, Theorem 3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and singleton permutations each give one at their length, and Nat.choose is zero there.",
+      "clause": "count-3",
+      "conclusion": "Its cardinality equals the common n.choose 2 + 1.",
+      "definitions": "The Lean lists encode 321, 2143 and 3124, respectively. Set.ncard is the cardinality of the finite list-permutation subset.",
+      "dependencies": "Du and Zhang delete an initial 1 and use Proposition 3.6 to count the cases with 1 second.",
+      "hypotheses": "The class consists of length-n Fishburn permutations avoiding 321, 2143 and 3124 simultaneously.",
+      "nonvacuity": "At n=3 the four-letter restrictions hold automatically. Of the six permutations, 321 violates the classical restriction and 231 violates the Fishburn condition, leaving four.",
+      "quantifiers": "The equality is required for every n : ℕ, independently of the other count equalities.",
+      "scope_and_credit": "This is term 3 in Egge's equation (40) on p. 39. The later written count is Du and Zhang arXiv:2302.13767v3 §3.3, Theorem 3.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and singleton permutations each give one at their length, and Nat.choose is zero there.",
+      "clause": "count-4",
+      "conclusion": "Its cardinality equals the common n.choose 2 + 1.",
+      "definitions": "The Lean lists encode 321, 2143 and 4123, respectively. Set.ncard is the cardinality of the finite list-permutation subset.",
+      "dependencies": "Du and Zhang delete an initial 1 and use Proposition 3.8 to count the cases with 1 second.",
+      "hypotheses": "The class consists of length-n Fishburn permutations avoiding 321, 2143 and 4123 simultaneously.",
+      "nonvacuity": "At n=3 the four-letter restrictions hold automatically. Of the six permutations, 321 violates the classical restriction and 231 violates the Fishburn condition, leaving four.",
+      "quantifiers": "The equality is required for every n : ℕ, independently of the other count equalities.",
+      "scope_and_credit": "This is term 4 in Egge's equation (40) on p. 39. The later written count is Du and Zhang arXiv:2302.13767v3 §3.4, Theorem 3.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nat.choose n 2 is zero for n=0 and n=1. The independently replayed Lean check proves all four counts at n=0.",
+      "clause": "universal-binomial-count",
+      "conclusion": "The chain of four counts and a single expected value is equivalent by equality transitivity to the four Lean equalities.",
+      "definitions": "The expected value is the usual binomial coefficient with lower argument 2, plus 1.",
+      "dependencies": "Set.ncard and Nat.choose come from Mathlib. The number of candidate words is finite because they are drawn from all permutations of List.range' 1 n.",
+      "hypotheses": "There is no positive-length premise or a computational upper bound in equation (40).",
+      "nonvacuity": "The finite counts have members at each length, including the unique empty permutation when n=0.",
+      "quantifiers": "Nat corresponds exactly to the nonnegative lengths in (40). All four equalities are conjoined inside that quantifier.",
+      "scope_and_credit": "Egge (2022) proposes the universal claim as (40) and reports finite computation through n=20. Du and Zhang later give the four all-length written proofs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c4f0697f149c948311fcee70d314622eb88e8dcc9d222d1efd97d2e9964bbb85",
+  "repository": "lean4human/L4H-20261208-083155-560A-EggeFishburnConjecture1017Equation40",
+  "reviewer_operation": "site-review-ubKJkVdwFOZ6apdHQptYifjt7mnnjSdp-SQoSYz-60s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target preserve the nonnegative length, the domain of permutations of 1 through n, the test for a Fishburn permutation, all four classical avoidance triples and the common binomial formula in Egge's equation (40). The index bounds eliminate default reads, and the strictly increasing rank labels are equivalent to subsequence standardization for each of the fixed patterns. The count sets are finite and the Lean replay establishes the boundary case n=0. The source credits Egge for posing this conjecture, Du and Zhang for proving the four written enumerations, and Mansour for the classical count used in the first case.",
+  "source_digest": "152080fd08f7583adbcbdec4d3316bb4e84cbce5f2c042675c796f7059e98fc9",
+  "target_id": "proposition"
+}
