@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-083155-560A-EggeFishburnConjecture1017Equation40",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "A permutation $\\pi=\\pi_1\\cdots\\pi_n$ of $\\{1,\\ldots,n\\}$ is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$. A permutation avoids a classical pattern if none of its subsequences has the same relative order as the pattern. Let $F_n(\\sigma_1,\\ldots,\\sigma_k)$ be the set of length-$n$ Fishburn permutations that avoid each listed classical pattern. For every integer $n\\ge 0$, Egge conjectured\n\n$$\n\\begin{aligned}\n\\lvert F_n(321,3142,2143)\\rvert\n&=\\lvert F_n(321,1423,2143)\\rvert\\\\\n&=\\lvert F_n(321,2143,3124)\\rvert\\\\\n&=\\lvert F_n(321,2143,4123)\\rvert\n=\\binom{n}{2}+1.\n\\end{aligned}\n$$",
+          "title": "Egge’s Conjecture 10.17, equation (40), on four classes of 321-avoiding Fishburn permutations",
+          "value": "The formula gives the exact common enumeration of four Fishburn permutation classes with different classical avoidance constraints."
+        },
+        "zh": {
+          "statement": "设 $\\pi=\\pi_1\\cdots\\pi_n$ 是 $\\{1,\\ldots,n\\}$ 的置换。若不存在下标 $1\\le i<i+1<j\\le n$ 满足 $\\pi_i=\\pi_j+1<\\pi_{i+1}$，则称 $\\pi$ 为 Fishburn 置换。若置换中没有子序列与给定经典模式的相对大小次序相同，则称该置换避免此模式。记 $F_n(\\sigma_1,\\ldots,\\sigma_k)$ 为长为 $n$ 且避免所列每个经典模式的 Fishburn 置换集合。Egge 猜想，对每个整数 $n\\ge 0$ 都有\n\n$$\n\\begin{aligned}\n\\lvert F_n(321,3142,2143)\\rvert\n&=\\lvert F_n(321,1423,2143)\\rvert\\\\\n&=\\lvert F_n(321,2143,3124)\\rvert\\\\\n&=\\lvert F_n(321,2143,4123)\\rvert\n=\\binom{n}{2}+1.\n\\end{aligned}\n$$",
+          "title": "Egge 猜想 10.17 式 (40) 中四类避免 321 的 Fishburn 置换计数",
+          "value": "该公式给出由不同经典模式避免条件确定的四类 Fishburn 置换的精确共同计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric S. Egge"
+        ],
+        "locator": "§10, Conjecture 10.17, equation (40), p. 39. §1, pp. 1 and 3, defines the Fishburn condition and classical pattern avoidance.",
+        "path": "README.md",
+        "prior_credit": "Egge proposed (40) in 2022 and reported checking it through n = 20. Du and Zhang proved all four equalities for n ≥ 0 in Theorems 3.4, 3.1, 3.5 and 3.7, respectively. Theorem 3.4 reduces the first class to a classical enumeration from Mansour’s Theorem 3.6(2), with reversal.",
+        "revision": "e294e503898153f999cf51df34989ea25104abfd",
+        "sha256": "152080fd08f7583adbcbdec4d3316bb4e84cbce5f2c042675c796f7059e98fc9"
+      },
+      "state": "preparing",
+      "target_digest": "e2c770228369412a373810c17070fe133fc9b797b2ef852a4e02d0f9dbeb16a3"
+    }
+  }
 }
