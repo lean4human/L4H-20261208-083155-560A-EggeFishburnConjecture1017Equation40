@@ -24,6 +24,30 @@
           "value": "该公式给出由不同经典模式避免条件确定的四类 Fishburn 置换的精确共同计数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 the empty permutation belongs to each class and all counts are one. The same count holds at n=1 from the sole singleton permutation.",
+        "correspondence": {
+          "conclusion": "Each of F_n(321,3142,2143), F_n(321,1423,2143), F_n(321,2143,3124) and F_n(321,2143,4123) has cardinality choose(n,2)+1.",
+          "correspondence": "The list order is exactly the order of the four terms in the source. Zero-based positions differ from Egge's positions by one. The conjunction equating the finite cardinalities to the common value is equivalent to the original equality chain.",
+          "definitions": "Lists permuting List.range' 1 n encode one-line permutations. The indexed condition excludes the Fishburn pattern, and strictly increasing relabeling together with List.Sublist encodes classical occurrence.",
+          "hypotheses": "n is nonnegative. For each class the objects are Fishburn and avoid every pattern in its corresponding triple. No bound on n is assumed.",
+          "reviewer": "site-review-ubKJkVdwFOZ6apdHQptYifjt7mnnjSdp-SQoSYz-60s",
+          "scope": "This target is equation (40) of Conjecture 10.17. Equations (38), (39), (41), (42) and (43) use different pattern restrictions, bounds and enumeration formulas.",
+          "source_statement": "Eric S. Egge, Pattern-Avoiding Fishburn Permutations and Ascent Sequences, arXiv:2208.01484v1, §10, Conjecture 10.17, equation (40), printed page 39. The definitions are in §1, pp. 1 and 3."
+        },
+        "dependencies": "The source uses classical pattern avoidance and the Fishburn bivincular exclusion. The Lean target uses Mathlib list permutations, sublists, finite set cardinality and Nat.choose. Du and Zhang provide the later written proofs.",
+        "domains": "Natural lengths and distinct permutation values from 1 through n. The list subsets are finite for every n.",
+        "evidence": {
+          "audit_sha256": "269dd7aa9a76523ab9e81c138ee3eb308876e16b3c4526e58d270340127534f2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c4f0697f149c948311fcee70d314622eb88e8dcc9d222d1efd97d2e9964bbb85"
+        },
+        "nonvacuity": "The increasing permutation is an avoider at every length. At n=3 filtering out 321 and the Fishburn occurrence 231 gives four members of every class.",
+        "preparer": "site-publication-e294e503898153f999cf51df34989ea25104abfd",
+        "reviewer": "site-review-ubKJkVdwFOZ6apdHQptYifjt7mnnjSdp-SQoSYz-60s",
+        "source_sha256": "152080fd08f7583adbcbdec4d3316bb4e84cbce5f2c042675c796f7059e98fc9",
+        "target_digest": "e2c770228369412a373810c17070fe133fc9b797b2ef852a4e02d0f9dbeb16a3"
+      },
       "source": {
         "authors": [
           "Eric S. Egge"
@@ -34,7 +58,7 @@
         "revision": "e294e503898153f999cf51df34989ea25104abfd",
         "sha256": "152080fd08f7583adbcbdec4d3316bb4e84cbce5f2c042675c796f7059e98fc9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e2c770228369412a373810c17070fe133fc9b797b2ef852a4e02d0f9dbeb16a3"
     }
   }

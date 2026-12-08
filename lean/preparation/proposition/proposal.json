@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A permutation $\\pi=\\pi_1\\cdots\\pi_n$ of $\\{1,\\ldots,n\\}$",
+      "id": "permutation-domain",
+      "lean_fragment": "p.Perm (List.range' 1 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$",
+      "id": "fishburn-condition",
+      "lean_fragment": "∀ i j, i + 1 < j → j < p.length →\n    ¬ (p.getD i 0 = p.getD j 0 + 1 ∧ p.getD j 0 + 1 < p.getD (i + 1) 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation avoids a classical pattern if none of its subsequences has the same relative order as the pattern.",
+      "id": "classical-pattern-avoidance",
+      "lean_fragment": "(∀ r, 1 ≤ r → r < ranks → value r < value (r + 1)) ∧\n    (∀ r, 1 ≤ r → r ≤ ranks → value r ∈ p) ∧\n    (pattern.map value).Sublist p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lvert F_n(321,3142,2143)\\rvert",
+      "id": "count-1",
+      "lean_fragment": "count [[3, 2, 1], [3, 1, 4, 2], [2, 1, 4, 3]] = expected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lvert F_n(321,1423,2143)\\rvert",
+      "id": "count-2",
+      "lean_fragment": "count [[3, 2, 1], [1, 4, 2, 3], [2, 1, 4, 3]] = expected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lvert F_n(321,2143,3124)\\rvert",
+      "id": "count-3",
+      "lean_fragment": "count [[3, 2, 1], [2, 1, 4, 3], [3, 1, 2, 4]] = expected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lvert F_n(321,2143,4123)\\rvert",
+      "id": "count-4",
+      "lean_fragment": "count [[3, 2, 1], [2, 1, 4, 3], [4, 1, 2, 3]] = expected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 0$, Egge conjectured",
+      "id": "universal-binomial-count",
+      "lean_fragment": "∀ n : ℕ,\n    let count := fun patterns => (EggeFishburnEq40.avoiders n patterns).ncard\n    let expected := n.choose 2 + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e294e503898153f999cf51df34989ea25104abfd",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the four all-length counts directly, including the empty permutation at length zero.",
+      "credit": "Eric S. Egge proposed equation (40) in arXiv:2208.01484v1, §10, p. 39 (2022). Yujie Du and Philip B. Zhang later proved the four counts in Theorems 3.4, 3.1, 3.5 and 3.7 of arXiv:2302.13767v3 and Discrete Mathematics 347(6), 113952 (2024). Their first case uses Toufik Mansour's classical Theorem 3.6(2) via reversal.",
+      "motivation": "Egge asked for exact enumerations of several families of 321-avoiding Fishburn permutations. Equation (40) gives the same binomial formula for four different triples of forbidden classical patterns.",
+      "statement": "A permutation $\\pi=\\pi_1\\cdots\\pi_n$ of $\\{1,\\ldots,n\\}$ is Fishburn if there are no indices $1\\le i<i+1<j\\le n$ with $\\pi_i=\\pi_j+1<\\pi_{i+1}$. A permutation avoids a classical pattern if none of its subsequences has the same relative order as the pattern. Let $F_n(\\sigma_1,\\ldots,\\sigma_k)$ be the set of length-$n$ Fishburn permutations that avoid each listed classical pattern. For every integer $n\\ge 0$, Egge conjectured\n\n$$\n\\begin{aligned}\n\\lvert F_n(321,3142,2143)\\rvert\n&=\\lvert F_n(321,1423,2143)\\rvert\\\\\n&=\\lvert F_n(321,2143,3124)\\rvert\\\\\n&=\\lvert F_n(321,2143,4123)\\rvert\n=\\binom{n}{2}+1.\n\\end{aligned}\n$$",
+      "title": "Egge’s Conjecture 10.17, equation (40), on four classes of 321-avoiding Fishburn permutations"
+    },
+    "zh": {
+      "contribution": "冻结命题逐项表达四个对所有长度成立的计数等式，包含长度为零时的空置换。",
+      "credit": "Eric S. Egge 于 2022 年在 arXiv:2208.01484v1 第 10 节第 39 页提出式 (40)。Yujie Du 与 Philip B. Zhang 随后在 arXiv:2302.13767v3 的定理 3.4、3.1、3.5 和 3.7 中依次证明四项，期刊版为 Discrete Mathematics 347(6), 113952 (2024)。第一项通过逆转位置次序应用 Toufik Mansour 的经典计数定理 3.6(2)。",
+      "motivation": "Egge 研究避免 321 的 Fishburn 置换，并在式 (40) 中猜想四种经典禁型组合都给出同一二项式计数。",
+      "statement": "设 $\\pi=\\pi_1\\cdots\\pi_n$ 是 $\\{1,\\ldots,n\\}$ 的置换。若不存在下标 $1\\le i<i+1<j\\le n$ 满足 $\\pi_i=\\pi_j+1<\\pi_{i+1}$，则称 $\\pi$ 为 Fishburn 置换。若置换中没有子序列与给定经典模式的相对大小次序相同，则称该置换避免此模式。记 $F_n(\\sigma_1,\\ldots,\\sigma_k)$ 为长为 $n$ 且避免所列每个经典模式的 Fishburn 置换集合。Egge 猜想，对每个整数 $n\\ge 0$ 都有\n\n$$\n\\begin{aligned}\n\\lvert F_n(321,3142,2143)\\rvert\n&=\\lvert F_n(321,1423,2143)\\rvert\\\\\n&=\\lvert F_n(321,2143,3124)\\rvert\\\\\n&=\\lvert F_n(321,2143,4123)\\rvert\n=\\binom{n}{2}+1.\n\\end{aligned}\n$$",
+      "title": "Egge 猜想 10.17 式 (40) 中四类避免 321 的 Fishburn 置换计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-083155-560A-EggeFishburnConjecture1017Equation40",
+  "review_scope": {
+    "boundary_cases": "At n=0 the empty permutation belongs to each class and all counts are one. The same count holds at n=1 from the sole singleton permutation.",
+    "correspondence": {
+      "conclusion": "Each of F_n(321,3142,2143), F_n(321,1423,2143), F_n(321,2143,3124) and F_n(321,2143,4123) has cardinality choose(n,2)+1.",
+      "correspondence": "The list order is exactly the order of the four terms in the source. Zero-based positions differ from Egge's positions by one. The conjunction equating the finite cardinalities to the common value is equivalent to the original equality chain.",
+      "definitions": "Lists permuting List.range' 1 n encode one-line permutations. The indexed condition excludes the Fishburn pattern, and strictly increasing relabeling together with List.Sublist encodes classical occurrence.",
+      "hypotheses": "n is nonnegative. For each class the objects are Fishburn and avoid every pattern in its corresponding triple. No bound on n is assumed.",
+      "reviewer": "site-review-ubKJkVdwFOZ6apdHQptYifjt7mnnjSdp-SQoSYz-60s",
+      "scope": "This target is equation (40) of Conjecture 10.17. Equations (38), (39), (41), (42) and (43) use different pattern restrictions, bounds and enumeration formulas.",
+      "source_statement": "Eric S. Egge, Pattern-Avoiding Fishburn Permutations and Ascent Sequences, arXiv:2208.01484v1, §10, Conjecture 10.17, equation (40), printed page 39. The definitions are in §1, pp. 1 and 3."
+    },
+    "dependencies": "The source uses classical pattern avoidance and the Fishburn bivincular exclusion. The Lean target uses Mathlib list permutations, sublists, finite set cardinality and Nat.choose. Du and Zhang provide the later written proofs.",
+    "domains": "Natural lengths and distinct permutation values from 1 through n. The list subsets are finite for every n.",
+    "nonvacuity": "The increasing permutation is an avoider at every length. At n=3 filtering out 321 and the Fishburn occurrence 231 gives four members of every class.",
+    "preparer": "site-publication-e294e503898153f999cf51df34989ea25104abfd",
+    "reviewer": "site-review-ubKJkVdwFOZ6apdHQptYifjt7mnnjSdp-SQoSYz-60s",
+    "source_sha256": "152080fd08f7583adbcbdec4d3316bb4e84cbce5f2c042675c796f7059e98fc9",
+    "target_digest": "e2c770228369412a373810c17070fe133fc9b797b2ef852a4e02d0f9dbeb16a3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric S. Egge"
+    ],
+    "locator": "§10, Conjecture 10.17, equation (40), p. 39. §1, pp. 1 and 3, defines the Fishburn condition and classical pattern avoidance.",
+    "path": "README.md",
+    "prior_credit": "Egge proposed (40) in 2022 and reported checking it through n = 20. Du and Zhang proved all four equalities for n ≥ 0 in Theorems 3.4, 3.1, 3.5 and 3.7, respectively. Theorem 3.4 reduces the first class to a classical enumeration from Mansour’s Theorem 3.6(2), with reversal.",
+    "revision": "e294e503898153f999cf51df34989ea25104abfd",
+    "sha256": "152080fd08f7583adbcbdec4d3316bb4e84cbce5f2c042675c796f7059e98fc9"
+  },
+  "source_digest": "152080fd08f7583adbcbdec4d3316bb4e84cbce5f2c042675c796f7059e98fc9",
+  "sources": {
+    "README.md": {
+      "sha256": "152080fd08f7583adbcbdec4d3316bb4e84cbce5f2c042675c796f7059e98fc9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The forbidden Fishburn occurrence uses adjacent positions and consecutive values.\nPositions are zero-based, while permutation values start at one. -/\ndef EggeFishburnEq40.isFishburn (p : List ℕ) : Prop :=\n  ∀ i j, i + 1 < j → j < p.length →\n    ¬ (p.getD i 0 = p.getD j 0 + 1 ∧ p.getD j 0 + 1 < p.getD (i + 1) 0)\n\n/-- A classical pattern occurs when an increasing relabeling of its ranks gives\na sublist of the permutation. The patterns in the target use ranks from one. -/\ndef EggeFishburnEq40.occurs (pattern p : List ℕ) : Prop :=\n  let ranks := pattern.foldr max 0\n  ∃ value : ℕ → ℕ,\n    (∀ r, 1 ≤ r → r < ranks → value r < value (r + 1)) ∧\n    (∀ r, 1 ≤ r → r ≤ ranks → value r ∈ p) ∧\n    (pattern.map value).Sublist p\n\n/-- The set of Fishburn permutations of `1, …, n` avoiding each listed pattern. -/\ndef EggeFishburnEq40.avoiders (n : ℕ) (patterns : List (List ℕ)) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ EggeFishburnEq40.isFishburn p ∧\n    ∀ pattern ∈ patterns, ¬ EggeFishburnEq40.occurs pattern p}\n\n/-- Egge, arXiv:2208.01484v1, Conjecture 10.17, equation (40). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    let count := fun patterns => (EggeFishburnEq40.avoiders n patterns).ncard\n    let expected := n.choose 2 + 1\n    count [[3, 2, 1], [3, 1, 4, 2], [2, 1, 4, 3]] = expected ∧\n    count [[3, 2, 1], [1, 4, 2, 3], [2, 1, 4, 3]] = expected ∧\n    count [[3, 2, 1], [2, 1, 4, 3], [3, 1, 2, 4]] = expected ∧\n    count [[3, 2, 1], [2, 1, 4, 3], [4, 1, 2, 3]] = expected\n",
+    "state": "preparing",
+    "target_digest": "e2c770228369412a373810c17070fe133fc9b797b2ef852a4e02d0f9dbeb16a3"
+  },
+  "target_id": "proposition"
+}
